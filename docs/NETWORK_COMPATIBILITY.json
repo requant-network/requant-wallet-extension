@@ -1,0 +1,13 @@
+{
+  "reference_core_commit": "9334c041e31d5069881f285bd069c902430dc6bb",
+  "portable_wallet_base": "845d0e9f30122fc742799a7bd8855879cff02fd1",
+  "mainnet_enabled": false,
+  "public_unfunded_vectors": true,
+  "sha256": {
+    "vendor/consensus/src/params.rs": "be6c67c21561c0f20657ed1b0457e339777f92f4a2194d178f03d737974db25b",
+    "vendor/wallet/src/hd.rs": "a1156e320cb52ced6edea4cb823cba2b98ba99b2f103dd8360dc7edfc14ce001",
+    "vendor/wallet/src/wallet.rs": "3b460a4213f469debe16d7626b2785fd8a752a8c5ce3b13c7563267b92c235f1",
+    "vendor/wallet/tests/network-vectors.json": "39fa61cf61b515ecf7065105245faf6865b3d7ffc4020b8655325d47b1ff7d99",
+    "vendor/wallet/src/lib.rs": "0fa7cbf6471f874971db581cdb27752ee12f3ee9084b5cefbfbf1b333ddbb657"
+  }
+}

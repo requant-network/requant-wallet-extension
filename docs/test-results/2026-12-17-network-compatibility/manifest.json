@@ -1,0 +1,23 @@
+{
+  "core_reference_tests": 4,
+  "platform": "macOS aarch64",
+  "rust": "1.90.0",
+  "node": "24.15.0",
+  "mainnet_activated": false,
+  "live_transfers": false,
+  "ci_browser": "pending PR run",
+  "rust_tests": {
+    "passed": 71,
+    "failed": 0,
+    "ignored": 0
+  },
+  "javascript_tests": {
+    "status": "not completed locally: generated WASM and dist are absent; run build and tests in PR CI"
+  },
+  "sha256": {
+    "extension-rust.log": "a8f08ae486aff59dfba2e577ef900e31b34cb6269a2b5d7f0d71fe6489d42617",
+    "extension-hex-regression.log": "89628d4464e48aac415cb45eacf1a656ec5655fe7a0def8ebd87805453202c2f",
+    "core-vectors.log": "5f3796884e677301994fff801fa2ee987f7558538a1f673de3c46bbeccdf4a20",
+    "core-reference-harness.rs": "f714d57b24d181cdb894ad42505651c42d1b86258c3b7ea807a5941a91d2b52e"
+  }
+}

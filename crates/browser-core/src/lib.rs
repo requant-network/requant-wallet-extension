@@ -420,7 +420,9 @@ pub fn execute(op: &str, input: &str) -> Result<String> {
         "info" => {
             let info = rpc(field(&v, "raw")?)?;
             let expected = hex::encode(requant_consensus::block::genesis(&net).id(&net));
-            if info["network"] != "test"
+            if info.get("chain_id").is_some_and(|id| id != &json!(hex::encode(net.chain_id)))
+                || info.get("genesis").is_some_and(|id| id != &json!(expected))
+                || info["network"] != "test"
                 || rpc(field(&v, "genesis")?)?["id"] != expected
                 || hash(info["tip"].as_str().unwrap_or_default()).is_err()
                 || info["height"].as_u64().is_none()

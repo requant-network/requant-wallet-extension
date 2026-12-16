@@ -1,0 +1,13 @@
+   Compiling requant-wallet v0.10.0 (<CORE_REFERENCE_WORKTREE>/crates/wallet)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.84s
+     Running tests/c1_public_vectors.rs (target/debug/deps/c1_public_vectors-90722123c6d69c87)
+
+running 4 tests
+test unapproved_main_and_malformed_path_are_rejected ... ok
+test offline_candidate_payment_uses_the_main_path_and_signing_domain ... ok
+C1_PUBLIC_UNFUNDED_VECTORS={"candidate_chain_id":"bd665ab12afe3fd9d7b50c052b573f561c8e2d6a5a08692d2b5698c68a4edc87","candidate_change":"rq1qfu25m62mdyn4ksw36z454a0r23a7h3rualcqy69elcgzkp04sxmqwqx534","candidate_genesis":"126ee5e3a419bfb36d5041ac466f0ca32e48b623b7ab9d5aebe7d9658a4c7f02","candidate_receive":"rq1qd5qw3jnxkw38l9yy6vckf0kxgnxr2cpk2w8q83d40ty095cfllmqlqqn4y","test_chain_id":"ddc2f9d029f39ec51e6b5b0894fe3a94f0b7429aa9a79620dc7df45d784c4c3e","test_change":"trq1qeyqgezq0afsx02phkly85nwduxqmqg4m3kf4pp57zgwnagsml7jsfm5zvv","test_genesis":"8f0e754243cf4f96c937eda728cbc448f89084cda150aa9159c57520cb7f60da","test_receive":"trq1qmu4skgduxkx44xdw9sdpstacdve0qvqqk49zkxn5ma9acxmgf3yq4s4zr9"}
+test public_network_compatibility_vectors ... ok
+test same_phrase_separates_main_keys_and_preserves_legacy_recovery ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+

@@ -62,7 +62,10 @@ fn info(raw: &str, genesis: &str) -> Result<Value> {
     }
     let net = Network::test();
     let expected = hex::encode(requant_consensus::block::genesis(&net).id(&net));
-    if rpc(genesis)?["id"] != expected {
+    if v.get("chain_id").is_some_and(|id| id != &json!(hex::encode(net.chain_id)))
+        || v.get("genesis").is_some_and(|id| id != &json!(expected))
+        || rpc(genesis)?["id"] != expected
+    {
         return Err("The node genesis does not match Requant testnet.".into());
     }
     Ok(strings(v))
