@@ -1,0 +1,153 @@
+   Compiling requant-consensus v0.1.0 (<WORKTREE>/vendor/consensus)
+   Compiling requant-wallet-portable v0.10.0 (<WORKTREE>/vendor/wallet)
+   Compiling requant-extension-core v0.1.0 (<WORKTREE>/crates/extension-core)
+   Compiling requant-browser-core v0.1.0 (<WORKTREE>/crates/browser-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.10s
+     Running unittests src/lib.rs (target/debug/deps/requant_browser_core-cda6e607500d8dcd)
+
+running 3 tests
+test releases::tests::forged_server_manifest_fails_closed ... ok
+test releases::tests::strict_paths_versions_and_asset_binding ... ok
+test releases::tests::genuine_signature_tampering_cross_product_and_rollback ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/browser.rs (target/debug/deps/browser-6469f02c83a68685)
+
+running 10 tests
+test batch_string_amounts_keep_exact_integer_coin_values ... ok
+test export_public_unfunded_integration_fixture ... ok
+test deposit_counts_restore_exact_paths_and_do_not_reissue_addresses ... ok
+test legacy_encrypted_key_can_pay_without_mnemonic ... ok
+test multi_recipient_payment_signs_and_rejects_tampering ... ok
+test plain_legacy_import_encrypts_before_persistence_and_matches_address ... ok
+test recovery_matches_upstream_and_keeps_encrypted_format ... ok
+test resource_limits_and_exact_uint64_transport ... ok
+test watch_only_can_prepare_but_cannot_sign ... ok
+test scan_extends_gap_and_export_import_roundtrip ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 16.34s
+
+     Running tests/conditions.rs (target/debug/deps/conditions-0b8cc85825472bbe)
+
+running 4 tests
+test condition_parent_and_path_tampering_fail_before_signing ... ok
+test secret_and_public_key_match_cli_and_watch_only_cannot_unlock ... ok
+test every_htlc_and_revocation_path_uses_current_consensus ... ok
+test two_signers_roundtrip_cli_partial_and_reject_forgery ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.23s
+
+     Running tests/network_compatibility.rs (target/debug/deps/network_compatibility-cd01450b7f90f606)
+
+running 2 tests
+test node_identity_accepts_legacy_and_matching_fields_but_rejects_conflicts ... ok
+test encrypted_legacy_backup_keeps_addresses_and_rejects_path_tampering ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.25s
+
+     Running tests/protocols.rs (target/debug/deps/protocols-8a7fe9f74d6e0af1)
+
+running 5 tests
+test channel_end_to_end_and_monotonic_state_storage ... ok
+test encrypted_swaps_check_offer_and_refuse_tampered_backups ... ok
+test package_verifies_parents_order_owner_values_and_duplicate_spends ... ok
+test lightning_offer_binds_hash_amount_network_and_expiry ... ok
+test usdt_uses_known_contract_local_signing_and_refund_deadlines ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 31.15s
+
+     Running tests/recast.rs (target/debug/deps/recast-badf7e12dc4c8358)
+
+running 3 tests
+test comparison_matches_the_browser_vector_and_requires_user_input ... ok
+test expiry_origin_network_and_purpose_fail_closed ... ok
+test wallet_ownership_and_channel_bytes_are_real_signatures ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 8.13s
+
+     Running unittests src/lib.rs (target/debug/deps/requant_extension_core-bfb750a18f64bd58)
+
+running 8 tests
+test tests::emit_public_unfunded_integration_fixture ... ok
+test tests::exact_uint64_and_chain_guard ... ok
+test tests::sign_checks_source_owner_value_unspent_and_domain ... ok
+test tests::signs_a_coin_whose_source_spent_a_condition_or_time_lock ... ok
+test tests::backup_compatibility_and_password_change ... ok
+test transfer::dust_tests::exact_fee_is_reviewed_and_stale_dust_reviews_cannot_sign ... ok
+test transfer::input_limit_tests::full_size_transfer_signs_but_oversized_review_and_signing_fail ... ok
+test tests::signs_a_coin_whose_source_spent_a_revocable_output_with_anyone_can_pay ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.91s
+
+     Running tests/network_compatibility.rs (target/debug/deps/network_compatibility-8f29288e0dd70c59)
+
+running 1 test
+test node_identity_accepts_legacy_and_matching_fields_but_rejects_conflicts ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/requant_wallet_portable-add90247a79c1b99)
+
+running 30 tests
+test btc::tests::basic_auth_encoding ... ok
+test btc::tests::wrong_keys_secrets_and_amounts_are_refused ... ok
+test btc::tests::script_address_and_both_paths ... ok
+test channel::tests::forged_files_and_states_are_refused ... ok
+test contracts::tests::a_tampered_condition_file_is_refused ... ok
+test channel::tests::a_channel_from_opening_to_closing ... ok
+test fund::test_network_fund_address ... ok
+test contracts::tests::every_path_unlocks_its_condition_and_signs ... ok
+test hd::tests::hmac_sha512_rfc4231_case_2 ... ok
+test hd::tests::phrases_are_checked_and_forgiving_about_form ... ok
+test hd::tests::slip10_ed25519_vector_1 ... ok
+test hd::tests::word_list_is_the_bip39_one ... ok
+test import_and_dust_limits::dust_change_boundaries_preserve_payments_and_exact_fees ... ok
+test import_and_dust_limits::import_cost_is_rejected_before_argon2_allocation ... ok
+test hd::tests::bip39_vectors ... ok
+test legacy_input_limits::legacy_builder_respects_the_relay_size_budget ... ok
+test ln::tests::decodes_a_regtest_hold_invoice_from_lnd ... ok
+test payment_batch_limits::recipient_batch_size_is_checked_before_signing ... ok
+test swap::tests::prices_confirmations_and_time_locks ... ok
+test swap::tests::the_taker_checks_a_usdt_offer ... ok
+test swap::tests::the_taker_checks_the_offer ... ok
+test tests::payments_fees_and_sweeps ... ok
+test tests::transfer_building ... ok
+test tron::tests::addresses_and_known_ids ... ok
+test tron::tests::protobuf_matches_a_known_transaction ... ok
+test tron::tests::revert_reasons ... ok
+test wallet::tests::file_roundtrip_watch_copy_and_encryption ... ok
+test wallet::tests::offline_payment_is_checked_against_the_seed ... ok
+test wallet::tests::restore_scan_finds_used_addresses_past_gaps ... ok
+test keyfile::encrypted_key_files ... ok
+
+test result: ok. 30 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.78s
+
+     Running tests/network_compatibility.rs (target/debug/deps/network_compatibility-da3874836bbdd798)
+
+running 4 tests
+test offline_candidate_payment_uses_the_main_path_and_signing_domain ... ok
+test public_network_compatibility_vectors ... ok
+test unapproved_main_and_malformed_path_are_rejected ... ok
+test same_phrase_separates_main_keys_and_preserves_legacy_recovery ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+
+   Doc-tests requant_browser_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests requant_extension_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests requant_wallet_portable
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

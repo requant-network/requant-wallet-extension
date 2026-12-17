@@ -140,3 +140,7 @@ Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE). The vendored Re
 Version 0.5.1 supports real ReCast login and signed channel updates through Website connections in the full wallet. The background relay requires an explicit site permission and carries only the public typed approval. See [ReCast Connect](docs/RECAST_CONNECT.md).
 
 Security release preparation: [signed web and extension delivery](docs/SIGNED_RELEASES.md).
+
+## Network compatibility
+
+See [network compatibility](docs/NETWORK_COMPATIBILITY.md) for the pinned consensus baseline, network/HD backports, legacy recovery rules and mainnet release gate.

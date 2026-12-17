@@ -8,7 +8,9 @@
     "CLI address-count operations are exposed by the shared local core, bounded to 100,000 receive addresses.",
     "Condition module uses portable hex encoding instead of node RPC helpers.",
     "Pure BTC, Lightning, TRON, swap and channel helpers retain upstream tests; socket/HTTP maker clients are excluded. Networking is performed through constrained platform gateways.",
-    "Selected transfer-limit backport from requant 86186c4f851f29bb1d8ca5731e6b8f1a27ce9212: cap legacy selection at 600 inputs, reject multi-recipient plans over 100,000 bytes, and reject input-total overflow. The base vendored revision and consensus remain unchanged."
+    "Selected transfer-limit backport from requant 86186c4f851f29bb1d8ca5731e6b8f1a27ce9212: cap legacy selection at 600 inputs, reject multi-recipient plans over 100,000 bytes, and reject input-total overflow. The base vendored revision and consensus remain unchanged.",
+    "Selected network/HD backport from requant 9334c041e31d5069881f285bd069c902430dc6bb: network-specific coin type in wallet backup, derivation, review and signing; reject mismatched network/path; preserve legacy testnet backups. The accompanying portable consensus params backport adds the release-gated MainnetLaunch profile only. Other consensus rules remain pinned to the original vendor baseline; this is not a full consensus upgrade or a mainnet-qualified client.",
+    "Keep the wallet and extension portable hex decoders aligned: reject non-ASCII input before byte slicing so malformed imported key text returns an error instead of panicking."
   ],
   "walletVersion": "0.10.0"
 }
