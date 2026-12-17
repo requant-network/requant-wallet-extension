@@ -6,6 +6,9 @@ use requant_consensus::{
     tx::{Input, OutPoint, Output, Tx},
 };
 use serde::{Deserialize, Serialize};
+/// Keep signed transfers below the node's 100 kB relay limit, including two outputs.
+const MAX_TRANSFER_INPUTS: usize = 600;
+
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Coin {
     pub txid: String,
@@ -89,6 +92,11 @@ pub fn select(coins: &[Coin], value: u64, fee: u64, allow_pending: bool) -> Resu
     for c in sorted {
         if total >= need {
             break;
+        }
+        if chosen.len() == MAX_TRANSFER_INPUTS {
+            return Err(
+                "This transfer needs too many inputs. Consolidate smaller amounts first.".into(),
+            );
         }
         total += c.value;
         chosen.push(c)
@@ -195,5 +203,40 @@ mod dust_tests {
                 assert!(sign(&secret, &coins, &recipient, 100000, 2000).is_err());
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod input_limit_tests {
+    use super::*;
+
+    #[test]
+    fn full_size_transfer_signs_but_oversized_review_and_signing_fail() {
+        let coins: Vec<_> = (0..601)
+            .map(|vout| Coin {
+                txid: "ab".repeat(32),
+                vout,
+                value: 1000,
+                confirmed: true,
+                spendable: true,
+                coinbase: false,
+                height: Some(1),
+            })
+            .collect();
+        let recipient = requant_consensus::address::address(&Network::test(), &[9; 32]);
+        let tx = sign(&[7; 32], &coins, &recipient, 500_000, 100_000).unwrap();
+        let Tx::Transfer { inputs, outputs } = &tx else {
+            unreachable!()
+        };
+        assert_eq!(inputs.len(), 600);
+        assert_eq!(outputs[0].value, 500_000);
+        assert!(tx.encode().len() <= 100_000);
+        assert!(100_000 >= tx.encode().len() as u64);
+        assert!(select(&coins, 501_000, 100_000, false)
+            .unwrap_err()
+            .contains("too many inputs"));
+        assert!(sign(&[7; 32], &coins, &recipient, 501_000, 100_000)
+            .unwrap_err()
+            .contains("too many inputs"));
     }
 }

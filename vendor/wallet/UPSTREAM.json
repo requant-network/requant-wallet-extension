@@ -7,7 +7,8 @@
     "Cargo manifest contains only portable library dependencies.",
     "CLI address-count operations are exposed by the shared local core, bounded to 100,000 receive addresses.",
     "Condition module uses portable hex encoding instead of node RPC helpers.",
-    "Pure BTC, Lightning, TRON, swap and channel helpers retain upstream tests; socket/HTTP maker clients are excluded. Networking is performed through constrained platform gateways."
+    "Pure BTC, Lightning, TRON, swap and channel helpers retain upstream tests; socket/HTTP maker clients are excluded. Networking is performed through constrained platform gateways.",
+    "Selected transfer-limit backport from requant 86186c4f851f29bb1d8ca5731e6b8f1a27ce9212: cap legacy selection at 600 inputs, reject multi-recipient plans over 100,000 bytes, and reject input-total overflow. The base vendored revision and consensus remain unchanged."
   ],
   "walletVersion": "0.10.0"
 }
