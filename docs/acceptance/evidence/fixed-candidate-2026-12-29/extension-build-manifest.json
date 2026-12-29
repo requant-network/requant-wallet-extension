@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "product": "Requant Wallet Extension",
+  "repository": "requant-network/requant-wallet-extension",
+  "network": "testnet",
+  "version": "0.5.5",
+  "sourceCommit": "380d497b96e6d91d7592f547e81bed71543629f8",
+  "run": {
+    "conclusion": "success",
+    "databaseId": 52595181064,
+    "event": "workflow_dispatch",
+    "headSha": "380d497b96e6d91d7592f547e81bed71543629f8",
+    "status": "completed",
+    "url": "https://github.com/requant-network/requant-wallet-extension/actions/runs/52595181064"
+  },
+  "artifact": {
+    "id": 18176277161,
+    "name": "requant-wallet-extension-chromium",
+    "size_in_bytes": 1878440,
+    "digest": "sha256:754cf78990270dde6dc04a13a897dfd6b3d8fd04c708c47e739ff19b1e90a260"
+  },
+  "downloadedDigest": "sha256:754cf78990270dde6dc04a13a897dfd6b3d8fd04c708c47e739ff19b1e90a260",
+  "buildManifest": {
+    "product": "Requant Wallet Extension",
+    "version": "0.5.5",
+    "network": "testnet",
+    "platforms": [
+      "Chrome",
+      "Edge",
+      "Brave"
+    ],
+    "sourceCommit": "380d497b96e6d91d7592f547e81bed71543629f8",
+    "sha256": "5a6b360647610bea2fbb9c1582a948e3ffb82aa1dc4850973cdb0592845b0407",
+    "manifestVersion": 3
+  },
+  "files": [
+    {
+      "path": "Requant-Wallet-Extension_0.5.5_chromium-testnet.zip",
+      "bytes": 1897650,
+      "sha256": "5a6b360647610bea2fbb9c1582a948e3ffb82aa1dc4850973cdb0592845b0407"
+    },
+    {
+      "path": "SHA256SUMS.txt",
+      "bytes": 118,
+      "sha256": "68cf0c7b96540e0a3116af30cbc46f054df77e7904eeaeda585eebff5137761c"
+    },
+    {
+      "path": "build-manifest.json",
+      "bytes": 316,
+      "sha256": "3d744864b01e9600d5218e8aa8815bb37502acb7cb68a963d1753fdee9f5849c"
+    }
+  ]
+}

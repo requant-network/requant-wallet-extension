@@ -1,0 +1,52 @@
+{
+  "createdAt": "2026-12-29T19:19:51.334533+00:00",
+  "branch": "codex/fixed-testnet-candidate-20261229",
+  "repositories": [
+    {
+      "repository": "requant-network/requant-wallet",
+      "main": "9a518ba6c8370580b811b34fac3df1e3b9a0c48c",
+      "sourceCommit": "926f561508cb01b94d1d1397e7fe232c1afc19c0",
+      "sourceTree": "4b6eafb8bc2847b3c763083d34f6356a9f07eedd",
+      "pullRequests": {
+        "17": "11c4b5c8aac8e33509723fd5b0adb06398a8621f",
+        "18": "fe009254b56194f21968e94de5a483530174d1f5",
+        "19": "1a5236de5bcfc40b0e3b936eba9e15a448c1dd2e",
+        "20": "31e1049b02ddb7ad8c43ee1db1ed79c3c12bbeb9"
+      },
+      "mergeCommits": [
+        "926f561508cb01b94d1d1397e7fe232c1afc19c0 3198a19b1e988d04f623ff401aefe95e15f6e8bc 31e1049b02ddb7ad8c43ee1db1ed79c3c12bbeb9 Merge PR #20 into fixed testnet candidate",
+        "3198a19b1e988d04f623ff401aefe95e15f6e8bc caf1ad4baf5bdf7e6d25d0f7781bf0ca02ac8bf1 1a5236de5bcfc40b0e3b936eba9e15a448c1dd2e Merge PR #19 into fixed testnet candidate",
+        "caf1ad4baf5bdf7e6d25d0f7781bf0ca02ac8bf1 2f5f0e09af3ee1c59e16b6d8ec19263af03678f8 fe009254b56194f21968e94de5a483530174d1f5 Merge PR #18 into fixed testnet candidate",
+        "2f5f0e09af3ee1c59e16b6d8ec19263af03678f8 9a518ba6c8370580b811b34fac3df1e3b9a0c48c 11c4b5c8aac8e33509723fd5b0adb06398a8621f Merge PR #17 into fixed testnet candidate"
+      ],
+      "worktreeClean": true,
+      "mergeConflicts": false,
+      "diffCheck": {
+        "exitCode": 2,
+        "output": "vendor/glib/LICENSE:18: new blank line at EOF.",
+        "note": "Existing vendored license whitespace preserved unchanged."
+      }
+    },
+    {
+      "repository": "requant-network/requant-wallet-extension",
+      "main": "cf2ef6c6652fcacee6c8ada0d24bd2ae12f2fc6e",
+      "sourceCommit": "380d497b96e6d91d7592f547e81bed71543629f8",
+      "sourceTree": "34ec717118e0ff023bc11092022d4a93e8f49785",
+      "pullRequests": {
+        "14": "b48514fccd2cd26bf1635def7cd5277fca4d98ee",
+        "15": "213383d9e98ef19fba38db4e6801a9dd8ae88495"
+      },
+      "mergeCommits": [
+        "380d497b96e6d91d7592f547e81bed71543629f8 97f043c1b2fc7a1f9b216bb53717ce9fcb935b2b 213383d9e98ef19fba38db4e6801a9dd8ae88495 Merge PR #15 into fixed testnet candidate",
+        "97f043c1b2fc7a1f9b216bb53717ce9fcb935b2b cf2ef6c6652fcacee6c8ada0d24bd2ae12f2fc6e b48514fccd2cd26bf1635def7cd5277fca4d98ee Merge PR #14 into fixed testnet candidate"
+      ],
+      "worktreeClean": true,
+      "mergeConflicts": false,
+      "diffCheck": {
+        "exitCode": 0,
+        "output": "",
+        "note": "Passed."
+      }
+    }
+  ]
+}
