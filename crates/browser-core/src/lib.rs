@@ -239,8 +239,11 @@ fn unsigned(text: &str) -> Result<Unsigned> {
         return Err("Payment file is too large.".into());
     }
     let u = Unsigned::parse(text)?;
+    if u.tx.encode().len() > wallet::MAX_TRANSFER_BYTES {
+        return Err("Unsigned payment is too large.".into());
+    }
     if u.network != "test"
-        || u.paths.len() > 600
+        || u.paths.len() > wallet::MAX_INPUTS
         || u.paths.iter().any(|(c, i)| *c > 1 || *i >= 100020)
         || u.change.iter().any(|(_, c, i)| *c > 1 || *i >= 100020)
     {
@@ -249,6 +252,9 @@ fn unsigned(text: &str) -> Result<Unsigned> {
     let Tx::Transfer { inputs, .. } = &u.tx else {
         return Err("Not a transfer.".into());
     };
+    if inputs.len() > wallet::MAX_INPUTS {
+        return Err("Unsigned payment has too many inputs.".into());
+    }
     let mut seen = HashSet::new();
     if inputs
         .iter()
